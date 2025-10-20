@@ -1,0 +1,21 @@
+mas hanoi {
+
+    agent bob: hanoiSolver.asl {
+      join: hanoiTower 
+      focus: hanoiTower.towers
+    }
+
+    workspace hanoiTower {}
+
+    organisation solveHanoiORG: solveHanoiORG.xml {
+      group solverG : solverG {
+        responsible-for: s1
+        players: bob solver
+      }
+
+      scheme s1: solveHanoi
+    }
+
+    
+
+}
